@@ -1,0 +1,28 @@
+services:
+  zoom-bot-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+      - ../.env:/app/.env
+      - ./app.py:/app/app.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    depends_on:
+      - voicevox
+    networks:
+      - zoom-bot-network
+    
+  voicevox:
+    image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+    ports:
+      - "50021:50021"
+    restart: unless-stopped
+    networks:
+      - zoom-bot-network
+
+networks:
+  zoom-bot-network:
+    driver: bridge
